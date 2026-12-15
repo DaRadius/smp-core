@@ -47,9 +47,15 @@ public final class Messages {
      * Values are inserted as plain text, so player names can't inject formatting.
      */
     public Component get(String key, String... placeholders) {
-        String raw = messages.getString(key, "<red>Missing message: " + key);
+        // getString(key) checks the server's file first, then the jar's defaults.
+        // (getString(key, fallback) would skip the defaults, so new keys would show as missing.)
+        String raw = messages.getString(key);
+        if (raw == null) {
+            raw = "<red>Missing message: " + key;
+        }
+        String prefix = messages.getString("prefix");
         List<TagResolver> resolvers = new ArrayList<>();
-        resolvers.add(Placeholder.parsed("prefix", messages.getString("prefix", "")));
+        resolvers.add(Placeholder.parsed("prefix", prefix != null ? prefix : ""));
         for (int i = 0; i + 1 < placeholders.length; i += 2) {
             resolvers.add(Placeholder.unparsed(placeholders[i], placeholders[i + 1]));
         }

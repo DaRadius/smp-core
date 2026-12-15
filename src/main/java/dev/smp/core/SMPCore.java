@@ -1,21 +1,67 @@
 package dev.smp.core;
 
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.command.Command;
-import org.bukkit.command.CommandSender;
+import dev.smp.core.command.SMPCoreCommand;
+import dev.smp.core.feature.FeatureManager;
+import org.bukkit.command.PluginCommand;
+import org.bukkit.command.TabExecutor;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class SMPCore extends JavaPlugin {
 
+    private Messages messages;
+    private FeatureManager features;
+
     @Override
     public void onEnable() {
+        saveDefaultConfig();
+        getConfig().options().copyDefaults(true);
+        saveConfig();
+
+        messages = new Messages(this);
+        messages.load();
+
+        features = new FeatureManager(this);
+        registerFeatures();
+        features.applyConfig();
+
+        bind("smpcore", new SMPCoreCommand(this));
+
         getLogger().info("SMPCore " + getPluginMeta().getVersion() + " enabled.");
     }
 
     @Override
-    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        sender.sendMessage(Component.text("SMPCore " + getPluginMeta().getVersion(), NamedTextColor.GREEN));
-        return true;
+    public void onDisable() {
+        if (features != null) {
+            features.disableAll();
+        }
+    }
+
+    /** Re-reads config.yml and messages.yml and switches features on or off to match. */
+    public void reload() {
+        reloadConfig();
+        messages.load();
+        features.applyConfig();
+    }
+
+    private void registerFeatures() {
+        // Features are added here as they are built.
+    }
+
+    private void bind(String name, TabExecutor executor) {
+        PluginCommand command = getCommand(name);
+        if (command == null) {
+            getLogger().warning("Command /" + name + " is missing from plugin.yml");
+            return;
+        }
+        command.setExecutor(executor);
+        command.setTabCompleter(executor);
+    }
+
+    public Messages messages() {
+        return messages;
+    }
+
+    public FeatureManager features() {
+        return features;
     }
 }

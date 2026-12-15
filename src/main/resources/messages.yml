@@ -1,0 +1,15 @@
+# SMPCore messages, in MiniMessage format: https://docs.advntr.dev/minimessage/format
+# <prefix> is replaced by the prefix below. After editing, run /smpcore reload.
+
+prefix: "<dark_aqua>[SMP]</dark_aqua> "
+
+core:
+  version: "<prefix><gray>SMPCore <white><version></white>"
+  usage: "<prefix><gray>Usage: <white>/<label> <reload|features|version></white>"
+  reloaded: "<prefix><green>Config and messages reloaded."
+  features-header: "<prefix><gray>Features:"
+  feature-on: " <green>● <white><feature>"
+  feature-off: " <red>○ <gray><feature>"
+  feature-disabled: "<prefix><red>That feature is turned off in config.yml."
+  no-players: "<prefix><red>No online players matched <white><target></white>."
+  players-only: "<prefix><red>Only players can use that."

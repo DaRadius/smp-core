@@ -1,0 +1,6 @@
+# SMPCore settings
+# After editing, run /smpcore reload (no restart needed).
+
+# Switch each feature on (true) or off (false).
+# A feature that is off does nothing, and its commands say it is turned off.
+features: {}

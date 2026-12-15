@@ -1,0 +1,9 @@
+.gradle/
+build/
+.idea/
+*.iml
+out/
+# Never commit server files (secrets, player data)
+server/
+run/
+*.properties.bak

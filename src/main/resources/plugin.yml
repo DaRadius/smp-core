@@ -1,0 +1,17 @@
+name: SMPCore
+version: '${version}'
+main: dev.smp.core.SMPCore
+api-version: '26.2'
+author: DaRadius
+description: Essential tools for scripted SMPs.
+
+commands:
+  smpcore:
+    description: SMPCore version, feature list and reload.
+    usage: /smpcore <reload|features|version>
+    permission: smpcore.admin
+
+permissions:
+  smpcore.admin:
+    description: Use /smpcore.
+    default: op

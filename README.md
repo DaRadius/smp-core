@@ -1,5 +1,5 @@
 # smp-core
-Essential plugins for scripted SMPs.
+Essential plugins for Minecraft scripted SMPs.
 
 SMPCore is one Paper 26.2 server plugin. Each feature can be switched on or off in its config.
 

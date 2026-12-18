@@ -27,3 +27,9 @@ break:
   turned-off: "<prefix><red>Breaking blocked<gray> for <white><players></white>."
   list: "<prefix><gray>Can't break (<count>): <white><players>"
   blocked: "<red>You can't break blocks right now."
+
+halfheart:
+  usage: "<prefix><gray>Usage: <white>/<label> <players> <on|off></white> or <white>/<label> list</white>"
+  turned-on: "<prefix><green>Death protection on<gray> for <white><players></white>: they can't drop below half a heart."
+  turned-off: "<prefix><gray>Death protection <red>off</red> for <white><players></white>."
+  list: "<prefix><gray>Protected from death (<count>): <white><players>"

@@ -6,3 +6,4 @@
 features:
   build: true           # /build <players> on|off
   break: true           # /break <players> on|off
+  halfheart: true       # /halfheart <players> on|off

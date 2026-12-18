@@ -13,3 +13,10 @@ core:
   feature-disabled: "<prefix><red>That feature is turned off in config.yml."
   no-players: "<prefix><red>No online players matched <white><target></white>."
   players-only: "<prefix><red>Only players can use that."
+
+build:
+  usage: "<prefix><gray>Usage: <white>/<label> <players> <on|off></white> or <white>/<label> list</white>"
+  turned-on: "<prefix><green>Building allowed<gray> for <white><players></white>."
+  turned-off: "<prefix><red>Building blocked<gray> for <white><players></white>."
+  list: "<prefix><gray>Can't build (<count>): <white><players>"
+  blocked: "<red>You can't place blocks right now."

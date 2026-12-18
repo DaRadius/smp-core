@@ -5,3 +5,4 @@
 # A feature that is off does nothing, and its commands say it is turned off.
 features:
   build: true           # /build <players> on|off
+  break: true           # /break <players> on|off

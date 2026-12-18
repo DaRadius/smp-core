@@ -20,3 +20,10 @@ build:
   turned-off: "<prefix><red>Building blocked<gray> for <white><players></white>."
   list: "<prefix><gray>Can't build (<count>): <white><players>"
   blocked: "<red>You can't place blocks right now."
+
+break:
+  usage: "<prefix><gray>Usage: <white>/<label> <players> <on|off></white> or <white>/<label> list</white>"
+  turned-on: "<prefix><green>Breaking allowed<gray> for <white><players></white>."
+  turned-off: "<prefix><red>Breaking blocked<gray> for <white><players></white>."
+  list: "<prefix><gray>Can't break (<count>): <white><players>"
+  blocked: "<red>You can't break blocks right now."

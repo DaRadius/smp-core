@@ -3,6 +3,7 @@ package dev.smp.core;
 import dev.smp.core.command.SMPCoreCommand;
 import dev.smp.core.feature.FeatureManager;
 import dev.smp.core.feature.ToggleFeature;
+import dev.smp.core.features.BreakFeature;
 import dev.smp.core.features.BuildFeature;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.command.TabExecutor;
@@ -47,6 +48,7 @@ public final class SMPCore extends JavaPlugin {
 
     private void registerFeatures() {
         addToggle(new BuildFeature(this));
+        addToggle(new BreakFeature(this));
     }
 
     /** Registers a per-player toggle feature and binds the command with the same name. */

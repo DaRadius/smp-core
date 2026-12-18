@@ -1,0 +1,25 @@
+name: Release
+
+# When a GitHub Release is published, build that version and attach the jar to it.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  attach-jar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew build --no-daemon
+      - name: Attach jar to the release
+        run: gh release upload "${{ github.event.release.tag_name }}" build/libs/*.jar --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}

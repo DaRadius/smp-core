@@ -3,4 +3,6 @@
 
 # Switch each feature on (true) or off (false).
 # A feature that is off does nothing, and its commands say it is turned off.
-features: {}
+features:
+  build: true           # /build <players> on|off
+  break: true           # /break <players> on|off

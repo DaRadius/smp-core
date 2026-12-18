@@ -10,8 +10,22 @@ commands:
     description: SMPCore version, feature list and reload.
     usage: /smpcore <reload|features|version>
     permission: smpcore.admin
+  build:
+    description: Allow or block placing blocks for players.
+    usage: /build <players> <on|off> | /build list
+    permission: smpcore.build
+  break:
+    description: Allow or block breaking blocks for players.
+    usage: /break <players> <on|off> | /break list
+    permission: smpcore.break
 
 permissions:
+  smpcore.build:
+    description: Use /build.
+    default: op
+  smpcore.break:
+    description: Use /break.
+    default: op
   smpcore.admin:
     description: Use /smpcore.
     default: op

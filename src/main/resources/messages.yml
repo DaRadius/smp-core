@@ -33,3 +33,9 @@ halfheart:
   turned-on: "<prefix><green>Death protection on<gray> for <white><players></white>: they can't drop below half a heart."
   turned-off: "<prefix><gray>Death protection <red>off</red> for <white><players></white>."
   list: "<prefix><gray>Protected from death (<count>): <white><players>"
+
+forcehalfheart:
+  usage: "<prefix><gray>Usage: <white>/<label> <players> <on|off></white> or <white>/<label> list</white>"
+  turned-on: "<prefix><red>Locked at half a heart<gray> for <white><players></white>: one hit kills."
+  turned-off: "<prefix><green>Health unlocked and restored<gray> for <white><players></white>."
+  list: "<prefix><gray>Locked at half a heart (<count>): <white><players>"

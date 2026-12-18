@@ -18,6 +18,14 @@ commands:
     description: Allow or block breaking blocks for players.
     usage: /break <players> <on|off> | /break list
     permission: smpcore.break
+  halfheart:
+    description: Stop players dropping below half a heart, so they never die.
+    usage: /halfheart <players> <on|off> | /halfheart list
+    permission: smpcore.halfheart
+  forcehalfheart:
+    description: Lock players at half a heart so one hit kills them.
+    usage: /forcehalfheart <players> <on|off> | /forcehalfheart list
+    permission: smpcore.forcehalfheart
 
 permissions:
   smpcore.build:
@@ -28,4 +36,10 @@ permissions:
     default: op
   smpcore.admin:
     description: Use /smpcore.
+    default: op
+  smpcore.halfheart:
+    description: Use /halfheart.
+    default: op
+  smpcore.forcehalfheart:
+    description: Use /forcehalfheart.
     default: op

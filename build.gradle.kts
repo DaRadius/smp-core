@@ -24,6 +24,10 @@ tasks.withType<JavaCompile>().configureEach {
     options.release.set(25)
 }
 
+tasks.jar {
+    archiveBaseName.set("SMPCore")
+}
+
 tasks.processResources {
     filteringCharset = "UTF-8"
     filesMatching("plugin.yml") { expand("version" to project.version) }

@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "dev.smp"
-version = "0.1.0-SNAPSHOT"
+version = "0.2.0"
 
 repositories {
     mavenCentral()
@@ -22,6 +22,10 @@ java {
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
     options.release.set(25)
+}
+
+tasks.jar {
+    archiveBaseName.set("SMPCore")
 }
 
 tasks.processResources {

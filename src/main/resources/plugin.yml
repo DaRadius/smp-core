@@ -30,6 +30,10 @@ commands:
     description: Turn hunger on or off for players.
     usage: /hunger <players> <on|off> | /hunger list
     permission: smpcore.hunger
+  keepinvis:
+    description: Permanent invisibility that survives death and milk.
+    usage: /keepinvis <players> <on|off> | /keepinvis list
+    permission: smpcore.keepinvis
 
 permissions:
   smpcore.build:
@@ -49,4 +53,7 @@ permissions:
     default: op
   smpcore.hunger:
     description: Use /hunger.
+    default: op
+  smpcore.keepinvis:
+    description: Use /keepinvis.
     default: op

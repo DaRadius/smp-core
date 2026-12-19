@@ -9,3 +9,4 @@ features:
   halfheart: true       # /halfheart <players> on|off
   forcehalfheart: true  # /forcehalfheart <players> on|off
   hunger: true          # /hunger <players> on|off
+  keepinvis: true       # /keepinvis <players> on|off

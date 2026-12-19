@@ -39,3 +39,9 @@ forcehalfheart:
   turned-on: "<prefix><red>Locked at half a heart<gray> for <white><players></white>: one hit kills."
   turned-off: "<prefix><green>Health unlocked and restored<gray> for <white><players></white>."
   list: "<prefix><gray>Locked at half a heart (<count>): <white><players>"
+
+hunger:
+  usage: "<prefix><gray>Usage: <white>/<label> <players> <on|off></white> or <white>/<label> list</white>"
+  turned-on: "<prefix><gray>Hunger <yellow>drains normally</yellow> for <white><players></white>."
+  turned-off: "<prefix><gray>Hunger <green>turned off</green> for <white><players></white>."
+  list: "<prefix><gray>Hunger off (<count>): <white><players>"

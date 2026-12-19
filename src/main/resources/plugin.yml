@@ -26,6 +26,14 @@ commands:
     description: Lock players at half a heart so one hit kills them.
     usage: /forcehalfheart <players> <on|off> | /forcehalfheart list
     permission: smpcore.forcehalfheart
+  hunger:
+    description: Turn hunger on or off for players.
+    usage: /hunger <players> <on|off> | /hunger list
+    permission: smpcore.hunger
+  keepinvis:
+    description: Permanent invisibility that survives death and milk.
+    usage: /keepinvis <players> <on|off> | /keepinvis list
+    permission: smpcore.keepinvis
 
 permissions:
   smpcore.build:
@@ -42,4 +50,10 @@ permissions:
     default: op
   smpcore.forcehalfheart:
     description: Use /forcehalfheart.
+    default: op
+  smpcore.hunger:
+    description: Use /hunger.
+    default: op
+  smpcore.keepinvis:
+    description: Use /keepinvis.
     default: op

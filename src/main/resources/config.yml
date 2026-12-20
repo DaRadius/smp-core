@@ -11,3 +11,4 @@ features:
   hunger: true          # /hunger <players> on|off
   keepinvis: true       # /keepinvis <players> on|off
   armorlock: true       # /armorlock <players> on|off
+  kickstick: true       # /kickstick [player] gives a stick that kicks silently

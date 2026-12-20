@@ -1,6 +1,7 @@
 package dev.smp.core;
 
 import dev.smp.core.command.SMPCoreCommand;
+import dev.smp.core.feature.Feature;
 import dev.smp.core.feature.FeatureManager;
 import dev.smp.core.feature.ToggleFeature;
 import dev.smp.core.features.ArmorLockFeature;
@@ -10,6 +11,7 @@ import dev.smp.core.features.ForceHalfHeartFeature;
 import dev.smp.core.features.HalfHeartFeature;
 import dev.smp.core.features.HungerFeature;
 import dev.smp.core.features.KeepInvisFeature;
+import dev.smp.core.features.KickStickFeature;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.command.TabExecutor;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -59,6 +61,13 @@ public final class SMPCore extends JavaPlugin {
         addToggle(new HungerFeature(this));
         addToggle(new KeepInvisFeature(this));
         addToggle(new ArmorLockFeature(this));
+        addFeature(new KickStickFeature(this));
+    }
+
+    /** Registers a feature that has its own command with the same name. */
+    private <T extends Feature & TabExecutor> void addFeature(T feature) {
+        features.register(feature);
+        bind(feature.key(), feature);
     }
 
     /** Registers a per-player toggle feature and binds the command with the same name. */

@@ -58,3 +58,8 @@ armorlock:
   turned-off: "<prefix><gray>Armour <green>unlocked</green> for <white><players></white>."
   list: "<prefix><gray>Armour locked (<count>): <white><players>"
   blocked: "<red>Your armour is locked."
+
+kickstick:
+  given: "<prefix><gray>Gave a kick stick to <white><players></white>."
+  item-name: "<!italic><red><bold>Kick Stick"
+  kick-reason: "<gray>You were removed from the scene."

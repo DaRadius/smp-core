@@ -38,6 +38,10 @@ commands:
     description: Stop players taking off or swapping armour.
     usage: /armorlock <players> <on|off> | /armorlock list
     permission: smpcore.armorlock
+  kickstick:
+    description: Get a stick that kicks players without a leave message.
+    usage: /kickstick [players]
+    permission: smpcore.kickstick
 
 permissions:
   smpcore.build:
@@ -63,4 +67,10 @@ permissions:
     default: op
   smpcore.armorlock:
     description: Use /armorlock.
+    default: op
+  smpcore.kickstick:
+    description: Use /kickstick.
+    default: op
+  smpcore.kickstick.use:
+    description: Kick players by hitting them with the kick stick.
     default: op

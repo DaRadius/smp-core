@@ -10,3 +10,4 @@ features:
   forcehalfheart: true  # /forcehalfheart <players> on|off
   hunger: true          # /hunger <players> on|off
   keepinvis: true       # /keepinvis <players> on|off
+  armorlock: true       # /armorlock <players> on|off

@@ -34,6 +34,10 @@ commands:
     description: Permanent invisibility that survives death and milk.
     usage: /keepinvis <players> <on|off> | /keepinvis list
     permission: smpcore.keepinvis
+  armorlock:
+    description: Stop players taking off or swapping armour.
+    usage: /armorlock <players> <on|off> | /armorlock list
+    permission: smpcore.armorlock
 
 permissions:
   smpcore.build:
@@ -56,4 +60,7 @@ permissions:
     default: op
   smpcore.keepinvis:
     description: Use /keepinvis.
+    default: op
+  smpcore.armorlock:
+    description: Use /armorlock.
     default: op

@@ -13,13 +13,16 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import io.papermc.paper.event.player.PrePlayerAttackEntityEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerKickEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
@@ -34,6 +37,8 @@ public final class KickStickFeature extends Feature implements TabExecutor {
     private final NamespacedKey stickKey;
     /** Players being kicked by the stick, so their leave message can be hidden. */
     private final Set<UUID> silentKicks = new HashSet<>();
+    /** When each player was last kicked by the stick, so a quick rejoin can be silent too. */
+    private final Map<UUID, Long> kickedAt = new HashMap<>();
 
     public KickStickFeature(SMPCore plugin) {
         super(plugin, "kickstick");
@@ -64,6 +69,7 @@ public final class KickStickFeature extends Feature implements TabExecutor {
         event.setCancelled(true);
         if (victim.equals(hitter)) return;
         silentKicks.add(victim.getUniqueId());
+        kickedAt.put(victim.getUniqueId(), System.currentTimeMillis());
         victim.kick(plugin.messages().get("kickstick.kick-reason"));
     }
 
@@ -78,6 +84,20 @@ public final class KickStickFeature extends Feature implements TabExecutor {
     public void onQuit(PlayerQuitEvent event) {
         if (silentKicks.remove(event.getPlayer().getUniqueId())) {
             event.quitMessage(null);
+        }
+    }
+
+    /**
+     * A player kicked by the stick who rejoins within the configured time
+     * (kickstick.silent-rejoin-minutes, 0 = off) joins without a join message.
+     */
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onJoin(PlayerJoinEvent event) {
+        Long kicked = kickedAt.remove(event.getPlayer().getUniqueId());
+        if (kicked == null) return;
+        long windowMillis = plugin.getConfig().getLong("kickstick.silent-rejoin-minutes") * 60_000L;
+        if (System.currentTimeMillis() - kicked <= windowMillis) {
+            event.joinMessage(null);
         }
     }
 

@@ -10,3 +10,11 @@ features:
   forcehalfheart: true  # /forcehalfheart <players> on|off
   hunger: true          # /hunger <players> on|off
   keepinvis: true       # /keepinvis <players> on|off
+  armorlock: true       # /armorlock <players> on|off
+  kickstick: true       # /kickstick [player] gives a stick that kicks silently
+
+# Kick stick settings
+kickstick:
+  # A player kicked with the stick who rejoins within this many minutes joins
+  # silently (no "joined the game" message). 0 = always show the join message.
+  silent-rejoin-minutes: 10

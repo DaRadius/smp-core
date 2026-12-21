@@ -51,3 +51,15 @@ keepinvis:
   turned-on: "<prefix><gray>Permanent invisibility <green>on</green> for <white><players></white>."
   turned-off: "<prefix><gray>Permanent invisibility <red>off</red> for <white><players></white>."
   list: "<prefix><gray>Permanently invisible (<count>): <white><players>"
+
+armorlock:
+  usage: "<prefix><gray>Usage: <white>/<label> <players> <on|off></white> or <white>/<label> list</white>"
+  turned-on: "<prefix><gray>Armour <red>locked</red> for <white><players></white>."
+  turned-off: "<prefix><gray>Armour <green>unlocked</green> for <white><players></white>."
+  list: "<prefix><gray>Armour locked (<count>): <white><players>"
+  blocked: "<red>Your armour is locked."
+
+kickstick:
+  given: "<prefix><gray>Gave a kick stick to <white><players></white>."
+  item-name: "<!italic><red><bold>Kick Stick"
+  kick-reason: "<gray>You were removed from the scene."
